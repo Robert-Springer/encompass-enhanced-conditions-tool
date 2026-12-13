@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enhanced Conditions Export / Import</title>
+<!-- SSF guest library (Custom Tools doc, Approach #1). Production URL; use the UAT URL for UAT instances. -->
+<script src="https://cdn.elliemae.io/elliemae/core/ssf/1.0/elli.ssf.guest-with-polyfill.js"></script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>Enhanced Condition Templates — Export / Import</h1>
+  <div id="ctx">Connecting…</div>
+</header>
+<div id="status" class="status">Loading…</div>
+<section class="card">
+  <h2>1 · Export</h2>
+  <p>Downloads every enhanced condition template (active and inactive) as .xlsx. Columns: title, conditionType, internalId, internalDescription, externalId, externalDescription, category, priorTo, daysToReceive, source, recipient, active, startDate, endDate.</p>
+  <button id="btn-export">Export to Excel</button>
+</section>
+<section class="card">
+  <h2>2 · Import</h2>
+  <p>Rows are matched on <b>title + conditionType</b> (trimmed, case-insensitive). Unmatched rows are added. Templates missing from the sheet are left alone. Blank cells keep the existing value on Overwrite.</p>
+  <input type="file" id="file" accept=".xlsx">
+</section>
+<section class="card" id="preview" hidden>
+  <h2>3 · Preview</h2>
+  <div class="toolbar">
+    <span>Apply to all existing:</span> <button id="all-overwrite" class="secondary">Overwrite all</button> <button id="all-skip" class="secondary">Skip all</button>
+    <span class="spacer"></span>
+    <label><input type="radio" name="mode" value="dry-run" checked> Dry run</label>
+    <label><input type="radio" name="mode" value="mock"> Mock write</label>
+    <label id="opt-live-label"><input type="radio" name="mode" value="live" id="opt-live" disabled> Live write</label>
+    <button id="btn-run">Run import</button>
+  </div>
+  <table><thead><tr><th>Row</th><th>Title</th><th>Type</th><th>Status</th><th>Action</th><th>Details</th></tr></thead><tbody id="plan-body"></tbody></table>
+</section>
+<section class="card" id="results" hidden>
+  <h2>4 · Results log <small>(<span id="results-mode"></span>)</small></h2>
+  <div class="toolbar"><button id="dl-csv" class="secondary">Download CSV</button> <button id="dl-xlsx" class="secondary">Download XLSX</button></div>
+  <table><thead><tr><th>Row</th><th>Title</th><th>Action</th><th>HTTP</th><th>Message</th></tr></thead><tbody id="log-body"></tbody></table>
+</section>
+<script src="assets/app.bundle.js"></script>
+</body>
+</html>
